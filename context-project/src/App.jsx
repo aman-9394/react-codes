@@ -7,6 +7,8 @@ function App() {
     // let title = "hashirama"
     let [title, sutTitle] = useState("hashirama")
     let [color, setcolor] = useState("#276547")
+    let [show, notshow] = useState(false)
+    
     function colorChanger() {
         let val = "#" + Math.round(Math.random() * 1000000)
         console.log(val);
@@ -18,9 +20,9 @@ function App() {
             <UserContext.Provider value={{ title }}>
                 <Nv onclick={colorChanger} />
                 <div  class = "card"style={{ display: "flex", backgroundColor: color }}>
-                    <Cart />
-                    <Cart />
-                    <Cart />
+                    <Cart show={show} notshow={notshow}/>
+                    <Cart show={show} notshow={notshow}/>
+                    <Cart show={show} notshow={notshow}/>
 
                 </div>
             </UserContext.Provider>

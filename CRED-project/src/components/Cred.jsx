@@ -35,6 +35,7 @@ function Cred() {
         console.log("hi");
         
         localStorage.setItem("data", JSON.stringify(data))
+        
     }, [data])
 
 

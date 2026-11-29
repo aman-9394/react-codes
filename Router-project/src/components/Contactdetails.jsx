@@ -3,23 +3,15 @@ import Card from "./Card"
 
 function Contactdetails() {
   // let data = JSON.parse(localStorage.getItem("user"))?.data ?? []
-  
+
   let [user, setuser] = useState(JSON.parse(localStorage.getItem("user")))
-  function remove(i) {
-    let index = user.data.findIndex((v, k) => {
-      return k == i
-    })
-    console.log(user)
-    console.log("user", { ...user, data: user.data.toSpliced(index, 1) })
-    setuser({ ...user, data: user.data.toSpliced(index, 1) });
-    // localStorage.setItem("user", JSON.stringify(user))
-
-
-
-  }
-
-
-  function edit(i) {
+  let [search, setsearch] = useState("orange")
+  let [newUserData, setNewUserData] = useState([])
+  function finder() {
+    setNewUserData (user.data.filter((v, k) => {
+      return v.name == search
+    }))
+    console.log(newUserData, newUserData.length);
 
   }
 
@@ -38,25 +30,49 @@ function Contactdetails() {
   }, [user])
 
   return (
-    <div style={{ display: "flex", gap: "20px", }}>
-      {
-        user?.data.length != 0 ? <>
-          {
-            user.data.map((v, k) => {
-              console.log(k, v);
+    <>
+      <input type="text" placeholder="search contact name" value={search} onChange={(e) => setsearch(e.target.value)} />
+      <button onClick={finder}>search</button>
+      <div style={{ display: "flex", gap: "20px", }}>
+        {
+          user?.data.length != 0 ? <>
+            {
+              newUserData.length == 0 ? <>
+                {
+                  user.data.map((v, k) => {
 
-              return <div key={k} style={{ background: "yellow", width: "200px", }}>
 
-                <Card v={v} k={k} />
-              </div>
+                    return <div key={k} style={{ background: "yellow", width: "200px", }}>
 
-            })
-          }
-        </>
-          : <>nodata</>
-      }
-    </div>
+                      <Card v={v} k={k} />
+                    </div>
+
+                  })
+                }
+
+              </> : <>
+                {
+                  newUserData.map((v, k) => {
+                    console.log(k, v);
+
+                    return <div key={k} style={{ background: "yellow", width: "200px", }}>
+
+                      <Card v={v} k={k} />
+                    </div>
+
+                  })
+                }
+              </>
+
+            }
+          </>
+            : <>
+              <p>nodata</p>
+            </>
+        }
+      </div>
+    </>
   )
 }
 
-export default Contactdetails
+export default Contactdetails 

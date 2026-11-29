@@ -25,6 +25,19 @@ function Card({ v, k }) {
         setiseditmode(!iseditmode)
     }
 
+     function remove(i) {
+    let index = user.data.findIndex((v, k) => {
+      return k == i
+    })
+    console.log(user)
+    console.log("user", { ...user, data: user.data.toSpliced(index, 1) })
+    setuser({ ...user, data: user.data.toSpliced(index, 1) });
+    // localStorage.setItem("user", JSON.stringify(user))
+
+
+
+  }
+
     useEffect(() => {
         console.log("hi");
 
@@ -66,3 +79,6 @@ function Card({ v, k }) {
 }
 
 export default Card
+
+
+// Hii my name is 
