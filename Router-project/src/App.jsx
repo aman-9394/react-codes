@@ -10,7 +10,7 @@ import Auth from './authorization/Auth'
 import Home from './components/Home'
 import Contactdetails from './components/Contactdetails'
 function App() {
-  let router = useParams()
+ 
   return (
     <BrowserRouter>
       <Routes>

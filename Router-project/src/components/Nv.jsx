@@ -28,7 +28,7 @@ function Nv({ onclick }) {
         }
         <Link to="/auth/contact">Contact</Link>
         <Link to="/auth/contactdetails">Contactdetails</Link>
-        <Link to="/Course">Course</Link>
+        <Link to="/auth/course">Course</Link>
       </div>
       <div>Cart</div>
       <button onClick={onclick}>Color</button>

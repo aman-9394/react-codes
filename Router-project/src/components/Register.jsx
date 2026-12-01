@@ -56,6 +56,7 @@ function Register() {
         fuser = [...fuser, user]
         localStorage.setItem("fuser", JSON.stringify(fuser))
         alert("submission successfull")
+        navigate("/login")
     })
 
 
